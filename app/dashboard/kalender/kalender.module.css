@@ -1,0 +1,686 @@
+/* ─── Layout ─────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  padding: 40px 48px;
+  background-color: var(--main-bg);
+  min-height: 100vh;
+  color: var(--foreground);
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--header-title);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.pageSubtitle {
+  font-size: 13px;
+  color: var(--header-subtitle);
+  margin: 0;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--header-divider);
+  margin-bottom: 32px;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: none;
+  color: var(--logout-color);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+.logoutBtn svg { width: 18px; height: 18px; }
+.logoutBtn:hover { background: var(--logout-hover-bg); color: var(--foreground); }
+
+.successBanner {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ─── Body (Calendar + Side Panel) ──────────────────────── */
+.body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ─── Calendar Wrapper ───────────────────────────────────── */
+.calendarWrapper {
+  background-color: var(--training-card-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 20px;
+  padding: 28px 24px;
+}
+
+/* Month navigation */
+.monthNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.monthTitle {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--header-title);
+  margin: 0;
+}
+
+.navBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.navBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--stat-card-border);
+  background: var(--stat-card-bg);
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navBtn:hover {
+  background: var(--sidebar-hover-bg);
+  border-color: var(--sidebar-active-border);
+  color: var(--sidebar-active-border);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.25);
+}
+
+/* Day header row */
+.dayHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 8px;
+}
+
+.dayHeader {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--training-label);
+  letter-spacing: 1px;
+  padding: 6px 0;
+}
+
+/* Grid */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.emptyCell {
+  border-radius: 10px;
+  aspect-ratio: 1;
+}
+
+.dayCell {
+  background: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 10px;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  gap: 3px;
+}
+
+.dayCell:hover {
+  border-color: var(--sidebar-active-border);
+  background: var(--sidebar-hover-bg);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.25);
+}
+
+.dayNum {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--foreground);
+  line-height: 1;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--sidebar-active-border);
+}
+
+.today .dayNum {
+  color: var(--sidebar-active-border);
+  font-weight: 700;
+}
+
+.today {
+  border-color: var(--sidebar-active-border) !important;
+}
+
+.selected {
+  background: var(--sidebar-active-bg) !important;
+  border-color: var(--sidebar-active-border) !important;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.35) !important;
+}
+
+.selected .dayNum {
+  color: var(--sidebar-active-border);
+  font-weight: 700;
+}
+
+/* ─── Side Panel ─────────────────────────────────────────── */
+.sidePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.selectedDateCard {
+  background: var(--training-card-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.selectedDateLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 16px 0;
+}
+
+.addBtn {
+  width: 100%;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.addBtn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-1px);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+}
+
+.sidePanelSuccess {
+  margin: 12px 0 0 0;
+  font-size: 12px;
+  color: #10b981;
+  text-align: center;
+}
+
+/* ─── Modal Overlay ──────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  padding: 20px;
+}
+
+.modal {
+  background: var(--training-card-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* Step indicator */
+.modalSteps {
+  display: flex;
+  gap: 0;
+  padding: 24px 28px 0;
+  align-items: center;
+}
+
+.stepDot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--training-inner-bg);
+  border: 2px solid var(--stat-card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--training-label);
+  position: relative;
+  transition: all 0.3s;
+}
+
+.stepDot:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 2px;
+  background: var(--stat-card-border);
+}
+
+.stepActive {
+  background: var(--sidebar-active-border);
+  border-color: var(--sidebar-active-border);
+  color: white;
+}
+
+.modalSteps {
+  display: flex;
+  gap: 40px;
+}
+
+/* Modal body */
+.modalBody {
+  padding: 20px 28px 28px;
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 6px 0;
+}
+
+.modalSub {
+  font-size: 13px;
+  color: var(--training-label);
+  margin: 0 0 20px 0;
+}
+
+/* Muscle group grid */
+.muscleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.muscleCard {
+  background: var(--training-inner-bg);
+  border: 2px solid var(--stat-card-border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.muscleCard:hover {
+  border-color: var(--sidebar-active-border);
+  background: var(--sidebar-hover-bg);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.2);
+}
+
+.muscleSelected {
+  border-color: var(--sidebar-active-border) !important;
+  background: var(--sidebar-active-bg) !important;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.3) !important;
+}
+
+.muscleEmoji { font-size: 28px; }
+.muscleLabel { font-size: 15px; font-weight: 700; color: var(--foreground); }
+.muscleDesc { font-size: 10px; color: var(--training-label); }
+
+/* Exercise list */
+.exerciseList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.exerciseItem {
+  background: var(--training-inner-bg);
+  border: 2px solid var(--stat-card-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.exerciseItem:hover {
+  border-color: var(--sidebar-active-border);
+  background: var(--sidebar-hover-bg);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.15);
+}
+.exerciseSelected {
+  border-color: var(--sidebar-active-border) !important;
+  background: var(--sidebar-active-bg) !important;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.2) !important;
+}
+
+.exerciseCheck {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid var(--stat-card-border);
+  background: var(--stat-card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--sidebar-active-border);
+  flex-shrink: 0;
+}
+
+.exerciseSelected .exerciseCheck {
+  background: var(--sidebar-active-border);
+  border-color: var(--sidebar-active-border);
+  color: white;
+}
+
+.exerciseIcon { font-size: 18px; }
+.exerciseName { font-size: 14px; font-weight: 500; color: var(--foreground); }
+
+/* Set editor */
+.setEditorList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.setEditor {
+  background: var(--training-inner-bg);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.setEditorHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.setEditorName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.addSetBtn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sidebar-active-border);
+  background: var(--sidebar-active-bg);
+  border: 1px solid var(--sidebar-active-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.addSetBtn:hover { background: var(--sidebar-active-border); color: white; }
+
+.noSetsHint {
+  font-size: 12px;
+  color: var(--training-label);
+  text-align: center;
+  padding: 8px 0;
+  margin: 0;
+}
+
+.setRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.setNum {
+  font-size: 12px;
+  color: var(--training-label);
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.setInput {
+  flex: 1;
+  background: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--foreground);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.setInput:hover {
+  border-color: var(--sidebar-active-border);
+}
+
+.setInput:focus {
+  border-color: var(--sidebar-active-border);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+.setX {
+  font-size: 14px;
+  color: var(--training-label);
+  flex-shrink: 0;
+}
+
+.removeSetBtn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.removeSetBtn:hover { background: rgba(239, 68, 68, 0.1); }
+
+/* Modal footer */
+.modalFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.cancelBtn {
+  background: var(--training-inner-bg);
+  border: 1px solid var(--stat-card-border);
+  color: var(--foreground);
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancelBtn:hover { background: var(--sidebar-hover-bg); }
+
+.nextBtn {
+  flex: 1;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nextBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nextBtn:not(:disabled):hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.errorMsg {
+  color: #ef4444;
+  font-size: 13px;
+  margin: 12px 0;
+  text-align: center;
+  font-weight: 500;
+  background-color: rgba(239, 68, 68, 0.08);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 24px 20px;
+  }
+
+  .pageTitle {
+    font-size: 26px;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .calendarWrapper {
+    padding: 20px 16px;
+  }
+
+  .monthTitle {
+    font-size: 20px;
+  }
+
+  .dayNum {
+    font-size: 13px;
+  }
+
+  .dayHeaders {
+    margin-bottom: 4px;
+  }
+
+  .dayHeader {
+    font-size: 10px;
+  }
+
+  .modal {
+    max-height: 95vh;
+  }
+
+  .modalBody {
+    padding: 16px 20px 20px;
+  }
+
+  .muscleGrid {
+    gap: 8px;
+  }
+
+  .muscleCard {
+    padding: 12px 10px;
+  }
+
+  .muscleLabel {
+    font-size: 13px;
+  }
+
+  .muscleEmoji {
+    font-size: 22px;
+  }
+}
+
+.programCapsule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--training-inner-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.programIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--training-label);
+  flex-shrink: 0;
+}
+
+.programText {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}

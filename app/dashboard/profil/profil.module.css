@@ -1,0 +1,433 @@
+.main {
+  flex: 1;
+  padding: 40px 48px;
+  background-color: var(--main-bg);
+  min-height: 100vh;
+  color: var(--foreground);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.pageTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--header-title);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.pageSubtitle {
+  font-size: 13px;
+  color: var(--header-subtitle);
+  margin: 0;
+}
+
+.logoutBtn {
+  background: transparent;
+  border: none;
+  color: var(--logout-color);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.logoutBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.logoutBtn:hover {
+  background: var(--logout-hover-bg);
+  color: var(--foreground);
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--header-divider);
+  margin-bottom: 32px;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ─── Profile Card (Left) ─── */
+.profileCard {
+  background-color: var(--training-card-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 20px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.displayName {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 4px 0;
+}
+
+.joinDate {
+  font-size: 12px;
+  color: var(--training-label);
+  margin: 0 0 16px 0;
+}
+
+.editBtn {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sidebar-active-border);
+  background: var(--sidebar-active-bg);
+  border: 1px solid var(--sidebar-active-border);
+  border-radius: 8px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.editBtn:hover {
+  background: var(--sidebar-active-border);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
+}
+
+.editForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.editInput {
+  width: 100%;
+  background: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--foreground);
+  outline: none;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.editInput:hover {
+  border-color: var(--sidebar-active-border);
+}
+
+.editInput:focus {
+  border-color: var(--sidebar-active-border);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+.editFormActions {
+  display: flex;
+  gap: 8px;
+}
+
+.cancelBtn {
+  flex: 1;
+  background: var(--training-inner-bg);
+  border: 1px solid var(--stat-card-border);
+  color: var(--foreground);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancelBtn:hover {
+  background: var(--sidebar-hover-bg);
+}
+
+.saveBtn {
+  flex: 1;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.saveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.saveBtn:not(:disabled):hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.errorMsg {
+  font-size: 11px;
+  color: #ef4444;
+  margin: 4px 0 0 0;
+}
+
+.cardDivider {
+  height: 1px;
+  background-color: var(--stat-card-border);
+  width: 100%;
+  margin: 20px 0;
+}
+
+.statsList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statRowLabel {
+  font-size: 13px;
+  color: var(--stat-card-label);
+  font-weight: 500;
+}
+
+.statRowValue {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--stat-card-value);
+}
+
+/* ─── History Panel (Right) ─── */
+.historyPanel {
+  background-color: var(--training-card-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.historyTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 20px 0;
+}
+
+.emptyHistory {
+  background-color: var(--training-inner-bg);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  text-align: center;
+  color: var(--training-label);
+  gap: 8px;
+}
+
+.emptyHistory svg {
+  color: var(--training-label);
+  margin-bottom: 8px;
+}
+
+.emptyHistory p {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--training-title);
+  margin: 0;
+}
+
+.emptyHistory span {
+  font-size: 12px;
+  color: var(--training-sub);
+}
+
+.sessionList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sessionCard {
+  background-color: var(--training-inner-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.25s ease;
+}
+
+.sessionCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--sidebar-active-border);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.15);
+}
+
+.sessionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--stat-card-border);
+}
+
+.sessionDate {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--training-label);
+}
+
+.sessionVolume {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sidebar-active-border);
+  background: var(--sidebar-active-bg);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.exerciseRows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exerciseRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.exerciseLeft {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.exerciseIconBox {
+  width: 28px;
+  height: 28px;
+  background-color: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sidebar-active-border);
+  flex-shrink: 0;
+}
+
+.exerciseInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.exerciseName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.setSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.noSets {
+  font-size: 12px;
+  color: var(--training-label);
+}
+
+.setChip {
+  font-size: 11px;
+  color: var(--training-sub);
+  background: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.exerciseVolume {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 24px 20px;
+  }
+
+  .pageTitle {
+    font-size: 26px;
+  }
+
+  .body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .profileCard {
+    padding: 24px 16px;
+  }
+
+  .historyPanel {
+    padding: 24px 16px;
+  }
+
+  .sessionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sessionVolume {
+    align-self: flex-start;
+  }
+}

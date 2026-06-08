@@ -1,8 +1,127 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Default: Dark Mode - Premium Navy Slate style matching the screenshot */
+  --background: #060b11;
+  --foreground: #e2eaf5;
+
+  --sidebar-bg: #0a121c;
+  --sidebar-border: #121d2c;
+  --sidebar-text: #8c9eb4;
+  --sidebar-text-active: #ffffff;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.05);
+  --sidebar-active-bg: #132033;
+  --sidebar-active-border: #7ba2cd;
+
+  --main-bg: #060b11;
+  --header-title: #ffffff;
+  --header-subtitle: #708ca6;
+  --header-divider: #121d2c;
+
+  --stat-card-bg: #0c1420;
+  --stat-card-border: #121d2c;
+  --stat-card-value: #ffffff;
+  --stat-card-label: #708ca6;
+
+  --date-card-from: #7ba2cd;
+  --date-card-to: #7095bf;
+  --date-card-text: #ffffff;
+  --date-card-muted: rgba(255, 255, 255, 0.7);
+
+  --training-card-bg: #0c1420;
+  --training-card-border: #121d2c;
+  --training-inner-bg: #132033;
+  --training-label: #708ca6;
+  --training-title: #ffffff;
+  --training-sub: #708ca6;
+
+  --logout-color: #8c9eb4;
+  --logout-hover-bg: rgba(239, 68, 68, 0.08);
+  --logo-filter: none; /* Keep logo light/original in dark mode */
+}
+
+:root[data-theme="dark"],
+.dark {
+  /* Dark Mode - Premium Navy Slate style matching the screenshot */
+  --background: #060b11;
+  --foreground: #e2eaf5;
+
+  --sidebar-bg: #0a121c;
+  --sidebar-border: #121d2c;
+  --sidebar-text: #8c9eb4;
+  --sidebar-text-active: #ffffff;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.05);
+  --sidebar-active-bg: #132033;
+  --sidebar-active-border: #7ba2cd;
+
+  --main-bg: #060b11;
+  --header-title: #ffffff;
+  --header-subtitle: #708ca6;
+  --header-divider: #121d2c;
+
+  --stat-card-bg: #0c1420;
+  --stat-card-border: #121d2c;
+  --stat-card-value: #ffffff;
+  --stat-card-label: #708ca6;
+
+  --date-card-from: #7ba2cd;
+  --date-card-to: #7095bf;
+  --date-card-text: #ffffff;
+  --date-card-muted: rgba(255, 255, 255, 0.7);
+
+  --training-card-bg: #0c1420;
+  --training-card-border: #121d2c;
+  --training-inner-bg: #132033;
+  --training-label: #708ca6;
+  --training-title: #ffffff;
+  --training-sub: #708ca6;
+
+  --logout-color: #8c9eb4;
+  --logout-hover-bg: rgba(239, 68, 68, 0.08);
+  --logo-filter: none;
+}
+
+:root[data-theme="light"],
+.light {
+  /* Light Mode - High contrast, crisp readability */
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #cbd5e1;
+  --sidebar-text: #475569;
+  --sidebar-text-active: #0f172a;
+  --sidebar-hover-bg: #f1f5f9;
+  --sidebar-active-bg: #dbeafe;
+  --sidebar-active-border: #2563eb;
+
+  --main-bg: #f1f5f9;
+  --header-title: #0f172a;
+  --header-subtitle: #2563eb;
+  --header-divider: #cbd5e1;
+
+  --stat-card-bg: #ffffff;
+  --stat-card-border: #cbd5e1;
+  --stat-card-value: #0f172a;
+  --stat-card-label: #64748b;
+
+  --date-card-from: #1e40af;
+  --date-card-to: #2563eb;
+  --date-card-text: #ffffff;
+  --date-card-muted: rgba(255,255,255,0.8);
+
+  --training-card-bg: #ffffff;
+  --training-card-border: #cbd5e1;
+  --training-inner-bg: #f1f5f9;
+  --training-label: #64748b;
+  --training-title: #1e293b;
+  --training-sub: #64748b;
+
+  --logout-color: #64748b;
+  --logout-hover-bg: #fee2e2;
+  --logo-filter: none;
 }
 
 @theme inline {
@@ -12,15 +131,52 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
+
+/* Enable smooth transitions between dark and light mode */
+body,
+body *,
+body *::before,
+body *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta-sans), 'Inter', Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-lora), 'Playfair Display', serif;
+}
+
+/* ─── Dashboard Responsive Layout ────────────────────── */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--main-bg);
+  flex-direction: row;
+}
+
+.dashboard-main {
+  flex: 1;
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+  
+  .dashboard-main {
+    padding-top: 60px; /* space for mobile header */
+  }
 }

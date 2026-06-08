@@ -1,0 +1,356 @@
+.mainContent {
+  flex: 1;
+  padding: 40px 48px;
+  background-color: var(--main-bg);
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Header ─────────────────────────────────────────── */
+.header {
+  margin-bottom: 36px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.welcomeTitle {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--header-title);
+  letter-spacing: -0.5px;
+}
+
+.welcomeSubtitle {
+  font-size: 13px;
+  color: var(--header-subtitle);
+  margin: 0;
+}
+
+.logoutButton {
+  background: transparent;
+  border: none;
+  color: var(--logout-color);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.logoutButton:hover {
+  background-color: var(--logout-hover-bg);
+  color: var(--foreground);
+}
+
+.logoutIcon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.headerDivider {
+  height: 1px;
+  background-color: var(--header-divider);
+  width: 100%;
+}
+
+/* ─── Stats Row ──────────────────────────────────────── */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.statCard {
+  background-color: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.statCard:hover {
+  border-color: var(--sidebar-active-border);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.12);
+  background-color: rgba(37, 99, 235, 0.02);
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--stat-card-value);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--stat-card-label);
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* ─── Bottom Grid ─────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+}
+
+/* ─── Date Card ──────────────────────────────────────── */
+.dateCard {
+  background: linear-gradient(160deg, var(--date-card-from), var(--date-card-to));
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.dateCard::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dateCard::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dateCardDay {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--date-card-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.dateCardNumber {
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--date-card-text);
+  margin: 4px 0 12px 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.dateCardMonth {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--date-card-text);
+  margin: 0 0 2px 0;
+}
+
+.dateCardYear {
+  font-size: 14px;
+  color: var(--date-card-muted);
+  margin: 0;
+}
+
+/* ─── Training Card ──────────────────────────────────── */
+.trainingCard {
+  background-color: var(--training-card-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+}
+
+.trainingCard:hover {
+  border-color: var(--sidebar-active-border);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.12);
+}
+
+.trainingCardHeader {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--training-label);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.trainingCardContent {
+  flex: 1;
+  background-color: var(--training-inner-bg);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  text-align: center;
+  gap: 10px;
+}
+
+.trainingIcon {
+  width: 40px;
+  height: 40px;
+  color: var(--training-label);
+  margin-bottom: 8px;
+}
+
+.trainingTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--training-title);
+  margin: 0;
+}
+
+.trainingSubtitle {
+  font-size: 12px;
+  color: var(--training-sub);
+  margin: 0;
+}
+
+/* ─── Training List (when exercises exist) ───────────── */
+.trainingList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.trainingItem {
+  background-color: var(--training-inner-bg);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.trainingItem:hover {
+  border-color: var(--sidebar-active-border);
+  background-color: var(--sidebar-hover-bg);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.08);
+}
+
+.trainingItemName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--training-title);
+}
+
+.trainingItemGroup {
+  font-size: 11px;
+  color: var(--training-label);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.trainingItemSets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.trainingItemSet {
+  font-size: 11px;
+  color: var(--training-sub);
+  background: var(--stat-card-bg);
+  border: 1px solid var(--stat-card-border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    padding: 24px 20px;
+  }
+
+  .welcomeTitle {
+    font-size: 26px;
+  }
+
+  .statsRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 16px 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dateCard {
+    min-height: auto;
+    padding: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dateCardNumber {
+    font-size: 56px;
+    margin: 2px 0 6px 0;
+  }
+
+  .dateCardMonth {
+    font-size: 18px;
+  }
+}
+
+.programCapsule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--training-inner-bg);
+  border: 1px solid var(--training-card-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.programIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--training-label);
+  flex-shrink: 0;
+}
+
+.programText {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+}
