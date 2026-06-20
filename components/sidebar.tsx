@@ -94,7 +94,7 @@ export function Sidebar() {
         <div className={styles.mobileLogoRow}>
           <img src="/logon.png" alt="SA Fitness Logo" className={styles.mobileLogoImg} />
         </div>
-        <ThemeToggle showText={false} />
+        <div className="w-8" /> {/* Placeholder to balance flex-between if needed */}
       </div>
 
       {/* Backdrop for closing mobile sidebar */}
@@ -142,6 +142,9 @@ export function Sidebar() {
 
         {/* Logout Action at the bottom of the sidebar */}
         <div className={styles.bottomAction}>
+          <div className="mb-2">
+            <ThemeToggle showText={true} />
+          </div>
           <form action="/auth/signout" method="post" style={{ width: "100%" }}>
             <button type="submit" className={styles.logoutBtnRow} title="Keluar">
               <span className={styles.navIcon}>

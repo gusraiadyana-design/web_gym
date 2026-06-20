@@ -507,11 +507,12 @@
 
 .setInput {
   flex: 1;
+  min-width: 50px;
   background: var(--stat-card-bg);
   border: 1px solid var(--stat-card-border);
   border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 13px;
+  padding: 10px 12px;
+  font-size: 16px;
   color: var(--foreground);
   outline: none;
   transition: all 0.2s ease;

@@ -61,7 +61,7 @@ export default async function DashboardPage() {
   const activeProgramId = activeProgram ? activeProgram.program_id : null;
 
   // 3. Determine display exercises
-  let displayExercises: { name: string; sets: any[]; isPlaceholder: boolean }[] = [];
+  let displayExercises: { name: string; sets: any[]; isPlaceholder: boolean; previousSets?: any[] }[] = [];
   let isRestDay = false;
   let activeProgramName = "";
   let programExercises: string[] = [];
@@ -101,39 +101,42 @@ export default async function DashboardPage() {
   }
 
   // Merge program exercises with logs
+  const allExercisesToDisplay = Array.from(new Set([...programExercises, ...logs.map(l => l.exercise_name)]));
+  const lastLogsMap = new Map<string, any[]>();
+
+  if (allExercisesToDisplay.length > 0) {
+    await Promise.all(allExercisesToDisplay.map(async (exName) => {
+      const { data } = await supabase
+        .from("workout_logs")
+        .select("sets")
+        .eq("user_id", user.id)
+        .eq("exercise_name", exName)
+        .eq("is_program_placeholder", false)
+        .lt("logged_date", todayStr)
+        .order("logged_date", { ascending: false })
+        .limit(1);
+      if (data && data.length > 0 && data[0].sets) {
+        lastLogsMap.set(exName, data[0].sets);
+      }
+    }));
+  }
+
   if (programExercises.length > 0) {
-    const missingExercises = programExercises.filter(exName => !logs.some(log => log.exercise_name === exName));
-    const lastLogsMap = new Map<string, any[]>();
-
-    if (missingExercises.length > 0) {
-      await Promise.all(missingExercises.map(async (exName) => {
-        const { data } = await supabase
-          .from("workout_logs")
-          .select("sets")
-          .eq("user_id", user.id)
-          .eq("exercise_name", exName)
-          .eq("is_program_placeholder", false)
-          .order("logged_date", { ascending: false })
-          .limit(1);
-        if (data && data.length > 0 && data[0].sets) {
-          lastLogsMap.set(exName, data[0].sets);
-        }
-      }));
-    }
-
     programExercises.forEach(exName => {
       const existingLog = logs.find(log => log.exercise_name === exName);
       if (existingLog) {
         displayExercises.push({
           name: existingLog.exercise_name,
           sets: existingLog.sets || [],
-          isPlaceholder: existingLog.is_program_placeholder
+          isPlaceholder: existingLog.is_program_placeholder,
+          previousSets: lastLogsMap.get(exName) || []
         });
       } else {
         displayExercises.push({
           name: exName,
           sets: lastLogsMap.get(exName) || [],
-          isPlaceholder: true
+          isPlaceholder: true,
+          previousSets: lastLogsMap.get(exName) || []
         });
       }
     });
@@ -144,7 +147,8 @@ export default async function DashboardPage() {
         displayExercises.push({
           name: log.exercise_name,
           sets: log.sets || [],
-          isPlaceholder: log.is_program_placeholder
+          isPlaceholder: log.is_program_placeholder,
+          previousSets: lastLogsMap.get(log.exercise_name) || []
         });
       }
     });
@@ -153,7 +157,8 @@ export default async function DashboardPage() {
     displayExercises = logs.map(log => ({
       name: log.exercise_name,
       sets: log.sets || [],
-      isPlaceholder: log.is_program_placeholder
+      isPlaceholder: log.is_program_placeholder,
+      previousSets: lastLogsMap.get(log.exercise_name) || []
     }));
   }
 
@@ -197,7 +202,6 @@ export default async function DashboardPage() {
               Pantau dan catat latihan harian Anda secara real-time.
             </p>
           </div>
-          <ThemeToggle showText={false} />
         </div>
         <div className={styles.headerDivider} />
       </header>
@@ -252,6 +256,7 @@ export default async function DashboardPage() {
                   muscleGroup={getMuscleGroup(ex.name)}
                   initialSets={ex.sets}
                   isPlaceholder={ex.isPlaceholder}
+                  previousSets={ex.previousSets}
                 />
               ))}
             </div>

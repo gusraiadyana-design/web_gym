@@ -41,7 +41,6 @@ export default async function ProfilPage() {
           <h2 className={`${styles.pageTitle} ${playfair.className}`}>Profil Kamu</h2>
           <p className={styles.pageSubtitle}>Statistik dan histori latihan lengkap</p>
         </div>
-        <ThemeToggle showText={false} />
       </header>
       <div className={styles.divider} />
 

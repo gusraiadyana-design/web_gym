@@ -190,7 +190,6 @@ export default function KalenderPage() {
           <h2 className={`${styles.pageTitle} ${playfair.className}`}>Kalender Latihan</h2>
           <p className={styles.pageSubtitle}>Rencanakan dan catat sesi gym kamu</p>
         </div>
-        <ThemeToggle showText={false} />
       </header>
       <div className={styles.divider} />
 
