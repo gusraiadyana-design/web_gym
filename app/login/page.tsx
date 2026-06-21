@@ -1,7 +1,13 @@
 import Link from 'next/link'
 import { login } from './actions'
 
-export default function LoginPage() {
+type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
+
+export default async function LoginPage(props: { searchParams: SearchParams }) {
+  const searchParams = await props.searchParams
+  const error = searchParams?.error as string | undefined
+  const message = searchParams?.message as string | undefined
+
   return (
     <div 
       className="relative min-h-screen w-full bg-cover bg-center flex font-sans"
@@ -20,6 +26,18 @@ export default function LoginPage() {
           <p className="text-white/60 text-sm mb-8">
             Silakan masukkan detail Anda.
           </p>
+
+          {error && (
+            <div className="mb-6 rounded-md bg-red-500/20 p-3 border border-red-500/50 text-sm text-red-200">
+              {error}
+            </div>
+          )}
+          
+          {message && (
+            <div className="mb-6 rounded-md bg-emerald-500/20 p-3 border border-emerald-500/50 text-sm text-emerald-200">
+              {message}
+            </div>
+          )}
 
           <form className="flex flex-col">
             

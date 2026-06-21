@@ -232,7 +232,7 @@ export async function getProfileStats() {
           reps: isNaN(r) ? null : r,
         };
       });
-      
+
       return {
         id: log.id,
         name: log.exercise_name,
